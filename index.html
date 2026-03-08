@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF 划线阅读器 V2.0 - 专业版</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部工具栏 -->
+        <div class="toolbar">
+            <div class="tool-group">
+                <input type="file" id="fileInput" accept=".pdf" style="display: none;">
+                <button id="uploadBtn" class="btn btn-primary">📤 上传 PDF</button>
+            </div>
+            
+            <div class="tool-group" id="pdfTools" style="display: none;">
+                <button id="prevPage" class="btn btn-secondary" disabled>⬅️ 上一页</button>
+                <span class="page-info">第 <span id="pageNum">1</span> / <span id="pageCount">1</span> 页</span>
+                <button id="nextPage" class="btn btn-secondary" disabled>下一页 ➡️</button>
+                <button id="zoomOut" class="btn btn-secondary" disabled>-</button>
+                <span id="zoomLevel">100%</span>
+                <button id="zoomIn" class="btn btn-secondary" disabled>+</button>
+            </div>
+
+            <div class="tool-group" id="drawTools" style="display: none;">
+                <div class="color-picker">
+                    <button class="color-btn active" data-color="#ffeb3b" title="黄色"></button>
+                    <button class="color-btn" data-color="#4caf50" title="绿色"></button>
+                    <button class="color-btn" data-color="#2196f3" title="蓝色"></button>
+                    <button class="color-btn" data-color="#f44336" title="红色"></button>
+                </div>
+                <input type="range" id="brushSize" min="5" max="30" value="10" title="笔刷粗细">
+                <span class="label">笔刷</span>
+            </div>
+
+            <div class="tool-group action-section">
+                <button id="exportBtn" class="btn btn-success" disabled>📥 导出</button>
+                <button id="clearBtn" class="btn btn-danger" disabled>🗑️ 清空</button>
+            </div>
+        </div>
+
+        <!-- 主内容区 -->
+        <div class="main-content">
+            <!-- PDF 显示区 -->
+            <div class="pdf-container" id="pdfContainer">
+                <div class="placeholder" id="placeholder">
+                    <div class="placeholder-icon">📄</div>
+                    <h2>上传 PDF 开始阅读</h2>
+                    <p>支持翻页、自由划线、颜色选择、分类标签</p>
+                </div>
+                <div id="pdfWrapper" style="display: none; position: relative; overflow: hidden;">
+                    <canvas id="pdfCanvas"></canvas>
+                    <div id="highlightsLayer" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;"></div>
+                </div>
+            </div>
+
+            <!-- 侧边栏：划线列表 -->
+            <div class="sidebar" id="sidebar" style="display: none;">
+                <div class="sidebar-header">
+                    <h3>📝 我的划线 (<span id="highlightCount">0</span>)</h3>
+                    <select id="filterTag" class="filter-select">
+                        <option value="all">全部</option>
+                        <option value="重点">重点</option>
+                        <option value="待办">待办</option>
+                        <option value="笔记">笔记</option>
+                    </select>
+                </div>
+                <div id="highlightsList" class="highlights-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 标签输入弹窗 -->
+    <div id="tagModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>添加标签</h3>
+            <p>为这段划线添加分类标签：</p>
+            <div class="tag-options">
+                <button class="tag-btn" data-tag="重点">🌟 重点</button>
+                <button class="tag-btn" data-tag="待办">✅ 待办</button>
+                <button class="tag-btn" data-tag="笔记">📝 笔记</button>
+                <button class="tag-btn" data-tag="其他">🔹 其他</button>
+            </div>
+            <input type="text" id="customTag" placeholder="或输入自定义标签">
+            <div class="modal-actions">
+                <button id="confirmTag" class="btn btn-primary">确定</button>
+                <button id="cancelTag" class="btn btn-secondary">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
